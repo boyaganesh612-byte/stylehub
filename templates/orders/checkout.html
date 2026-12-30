@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — STYLEHUB{% endblock %}
+
+{% block content %}
+<section class="sh-section">
+  <div class="container px-4 px-lg-5">
+    <div class="text-center mb-5">
+      <span class="sh-eyebrow mb-2">Secure Checkout</span>
+      <h1 class="display-5 mb-0">Complete Your Order</h1>
+    </div>
+
+    <form method="post" class="row g-5">
+      {% csrf_token %}
+      <div class="col-lg-7">
+        <div class="bg-white border p-4 p-lg-5" style="border-color:var(--sh-border)!important;">
+          <h3 class="h4 mb-4">Shipping Address</h3>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="sh-eyebrow mb-1">Full Name *</label>
+              <input type="text" name="full_name" required value="{{ initial.full_name|default:'' }}" class="sh-input">
+            </div>
+            <div class="col-md-6">
+              <label class="sh-eyebrow mb-1">Email *</label>
+              <input type="email" name="email" required value="{{ initial.email|default:'' }}" class="sh-input">
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="sh-eyebrow mb-1">Phone *</label>
+              <input type="text" name="phone" required value="{{ initial.phone|default:'' }}" class="sh-input">
+            </div>
+            <div class="col-md-6">
+              <label class="sh-eyebrow mb-1">Country</label>
+              <input type="text" name="country" value="{{ initial.country|default:'India' }}" class="sh-input">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="sh-eyebrow mb-1">Street Address *</label>
+            <input type="text" name="address" required value="{{ initial.address|default:'' }}" class="sh-input">
+          </div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="sh-eyebrow mb-1">City *</label>
+              <input type="text" name="city" required value="{{ initial.city|default:'' }}" class="sh-input">
+            </div>
+            <div class="col-md-4">
+              <label class="sh-eyebrow mb-1">State</label>
+              <input type="text" name="state" value="{{ initial.state|default:'' }}" class="sh-input">
+            </div>
+            <div class="col-md-4">
+              <label class="sh-eyebrow mb-1">Postal Code *</label>
+              <input type="text" name="postal_code" required value="{{ initial.postal_code|default:'' }}" class="sh-input">
+            </div>
+          </div>
+
+          <h3 class="h4 mb-3 pt-3 border-top" style="border-color:var(--sh-border)!important;">Payment Method</h3>
+          <div class="d-flex flex-column gap-2 mb-3">
+            <label class="border p-3 d-flex align-items-center gap-3" style="border-color:var(--sh-border)!important;cursor:pointer;">
+              <input type="radio" name="payment_method" value="cod" checked>
+              <span class="small"><strong>Cash on Delivery</strong> — Pay when your parcel arrives.</span>
+            </label>
+            <label class="border p-3 d-flex align-items-center gap-3" style="border-color:var(--sh-border)!important;cursor:pointer;">
+              <input type="radio" name="payment_method" value="demo_card">
+              <span class="small"><strong>Demo Card / UPI Order</strong> — Recorded locally for testing (no live gateway charged).</span>
+            </label>
+          </div>
+          <div class="mb-0">
+            <label class="sh-eyebrow mb-1">Delivery Notes</label>
+            <textarea name="notes" rows="2" class="sh-input" placeholder="Optional instructions..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="bg-white border p-4 p-lg-5" style="border-color:var(--sh-border)!important;">
+          <h3 class="h4 mb-4">Order Summary</h3>
+          <div class="d-flex flex-column gap-3 mb-4">
+            {% for item in items %}
+              <div class="d-flex gap-3">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width:60px;height:80px;object-fit:cover;background:#E9E2D5;">
+                <div class="flex-grow-1 small">
+                  <div class="fw-medium">{{ item.name }}</div>
+                  <div class="text-secondary">Size {{ item.size }} · Qty {{ item.quantity }}</div>
+                </div>
+                <div class="small fw-medium">₹{{ item.line_total|floatformat:0 }}</div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="border-top pt-3 small" style="border-color:var(--sh-border)!important;">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Subtotal</span>
+              <span>₹{{ subtotal|floatformat:0 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-secondary">Shipping</span>
+              <span>{% if shipping == 0 %}Complimentary{% else %}₹{{ shipping|floatformat:0 }}{% endif %}</span>
+            </div>
+            <div class="d-flex justify-content-between pt-3 mb-4 border-top fw-medium fs-6" style="border-color:var(--sh-border)!important;">
+              <span>Total</span>
+              <span>₹{{ total|floatformat:0 }}</span>
+            </div>
+          </div>
+          <button type="submit" class="btn-sh-primary w-100 py-3">Place Order</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

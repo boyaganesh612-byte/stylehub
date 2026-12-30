@@ -1,0 +1,39 @@
+<article class="sh-product-card" data-aos="fade-up">
+  <div class="sh-product-media">
+    {% if product.badge %}
+      <span class="sh-product-badge">{{ product.get_badge_display }}</span>
+    {% endif %}
+    <button type="button"
+            class="sh-product-wishlist {% if product.id in wishlist_ids %}active{% endif %}"
+            onclick="toggleWishlist({{ product.id }}, this)"
+            aria-label="Toggle wishlist for {{ product.name }}">
+      <i class="bi bi-heart"></i>
+    </button>
+    <a href="{{ product.get_absolute_url }}" class="d-block w-100 h-100">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" class="main-img" loading="lazy">
+      {% if product.hover_image_url %}
+        <img src="{{ product.hover_image_url }}" alt="{{ product.name }} alternate view" class="hover-img" loading="lazy">
+      {% endif %}
+    </a>
+    <div class="sh-product-actions">
+      <button type="button" onclick="openQuickView({{ product.id }})">Quick View</button>
+      <button type="button" onclick="addToCart({{ product.id }}, '{{ product.available_sizes.0|default:"M" }}', '{{ product.available_colors.0|default:"#111111" }}', 1)">Quick Add</button>
+    </div>
+  </div>
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <div>
+      <a href="{{ product.get_absolute_url }}" class="sh-product-title d-block">{{ product.name }}</a>
+      <div class="mt-1">
+        <span class="sh-product-price">₹{{ product.price|floatformat:0 }}</span>
+        {% if product.compare_at_price %}
+          <span class="sh-product-compare">₹{{ product.compare_at_price|floatformat:0 }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="d-flex align-items-center pt-1">
+      {% for color in product.available_colors|slice:":3" %}
+        <span class="sh-swatch" style="background-color: {{ color }};" title="{{ color }}"></span>
+      {% endfor %}
+    </div>
+  </div>
+</article>

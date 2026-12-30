@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — STYLEHUB{% endblock %}
+{% block page_id %}product{% endblock %}
+
+{% block content %}
+<section class="py-5 sh-section-white">
+  <div class="container px-4 px-lg-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'store:home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'store:shop' %}?collection={{ product.collection }}">{{ product.get_collection_display }}</a></li>
+        <li class="breadcrumb-item active text-secondary">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5">
+      <!-- Image Gallery with Zoom -->
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {% for img in product.all_images %}
+            <div class="col-12 col-md-{% if forloop.first and product.all_images|length > 1 %}12{% else %}6{% endif %}">
+              <div class="sh-zoom-wrap">
+                <img src="{{ img }}" alt="{{ product.name }} view {{ forloop.counter }}">
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="col-lg-5">
+        <div class="sticky-top" style="top:110px;">
+          <span class="sh-eyebrow mb-2">{{ product.get_collection_display }} · {{ product.category.name|default:"Collection" }}</span>
+          <h1 class="display-6 mb-2">{{ product.name }}</h1>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="fs-4 fw-normal">₹{{ product.price|floatformat:0 }}</span>
+            {% if product.compare_at_price %}
+              <span class="text-secondary text-decoration-line-through">₹{{ product.compare_at_price|floatformat:0 }}</span>
+              <span class="badge bg-dark rounded-0 fw-normal">-{{ product.discount_percent }}%</span>
+            {% endif %}
+          </div>
+
+          <p class="text-secondary mb-4">{{ product.description }}</p>
+
+          <!-- Colour Selection -->
+          <div class="mb-4">
+            <span class="sh-eyebrow d-block mb-2">Colour</span>
+            <div class="d-flex gap-2" id="pdpColors">
+              {% for c in product.available_colors %}
+                <button type="button" class="btn p-0 rounded-circle border border-2 {% if forloop.first %}border-dark{% else %}border-light{% endif %}" style="width:28px;height:28px;background:{{ c }};" data-color="{{ c }}" aria-label="Select colour {{ c }}"></button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="sh-eyebrow">Size</span>
+              <button type="button" class="btn btn-link p-0 small text-dark text-decoration-underline" data-bs-toggle="modal" data-bs-target="#sizeGuideModal">Size Guide</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2" id="pdpSizes">
+              {% for s in product.available_sizes %}
+                <button type="button" class="sh-size-pill {% if forloop.first %}active{% endif %}" data-size="{{ s }}">{{ s }}</button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="d-grid gap-2 mb-4">
+            <button type="button" class="btn-sh-primary py-3" id="pdpAddBtn">Add to Bag</button>
+            <button type="button" class="btn-sh-outline py-3 {% if product.id in wishlist_ids %}active{% endif %}" onclick="toggleWishlist({{ product.id }}, this)">
+              <i class="bi bi-heart me-1"></i> Save to Wishlist
+            </button>
+          </div>
+
+          <div class="border-top pt-4 small text-secondary" style="border-color:var(--sh-border)!important;">
+            <p class="mb-2"><i class="bi bi-truck me-2 text-dark"></i> Complimentary express delivery on orders over ₹2,999.</p>
+            <p class="mb-2"><i class="bi bi-arrow-repeat me-2 text-dark"></i> 14-day effortless returns and exchanges.</p>
+            <p class="mb-0"><i class="bi bi-shield-check me-2 text-dark"></i> {{ product.fabric_care }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+      <div class="mt-5 pt-5 border-top" style="border-color:var(--sh-border)!important;">
+        <span class="sh-eyebrow mb-2">Complete the Look</span>
+        <h2 class="h2 mb-4">You May Also Like</h2>
+        <div class="row g-4">
+          {% for rp in related_products %}
+            <div class="col-6 col-lg-3">
+              {% include 'components/product_card.html' with product=rp %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Size Guide Modal -->
+<div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-0 border-0 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="font-serif mb-0">Size Guide (cm)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <table class="table small mb-0">
+        <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>82–86</td><td>64–68</td><td>90–94</td></tr>
+          <tr><td>S</td><td>86–90</td><td>68–72</td><td>94–98</td></tr>
+          <tr><td>M</td><td>90–95</td><td>72–77</td><td>98–103</td></tr>
+          <tr><td>L</td><td>95–101</td><td>77–83</td><td>103–109</td></tr>
+          <tr><td>XL</td><td>101–107</td><td>83–89</td><td>109–115</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let pdpSize = '{{ product.available_sizes.0|default:"M" }}';
+  let pdpColor = '{{ product.available_colors.0|default:"#111111" }}';
+
+  document.querySelectorAll('#pdpSizes button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#pdpSizes button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pdpSize = btn.dataset.size;
+    });
+  });
+
+  document.querySelectorAll('#pdpColors button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#pdpColors button').forEach(b => {
+        b.classList.remove('border-dark');
+        b.classList.add('border-light');
+      });
+      btn.classList.remove('border-light');
+      btn.classList.add('border-dark');
+      pdpColor = btn.dataset.color;
+    });
+  });
+
+  document.getElementById('pdpAddBtn')?.addEventListener('click', () => {
+    addToCart({{ product.id }}, pdpSize, pdpColor, 1);
+  });
+</script>
+{% endblock %}

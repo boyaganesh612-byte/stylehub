@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Order History — STYLEHUB{% endblock %}
+
+{% block content %}
+<section class="sh-section">
+  <div class="container px-4 px-lg-5">
+    <div class="mb-5">
+      <span class="sh-eyebrow mb-2">My Account</span>
+      <h1 class="display-5 mb-0">Order History</h1>
+    </div>
+    {% if orders %}
+      <div class="d-flex flex-column gap-4">
+        {% for order in orders %}
+          <div class="bg-white border p-4" style="border-color:var(--sh-border)!important;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom" style="border-color:var(--sh-border)!important;">
+              <div>
+                <span class="sh-eyebrow d-block">Order</span>
+                <strong>{{ order.order_number }}</strong>
+              </div>
+              <div>
+                <span class="sh-eyebrow d-block">Date</span>
+                <span class="small">{{ order.created_at|date:"d M Y" }}</span>
+              </div>
+              <div>
+                <span class="sh-eyebrow d-block">Total</span>
+                <span class="small fw-medium">₹{{ order.total|floatformat:0 }}</span>
+              </div>
+              <span class="badge bg-dark rounded-0 fw-normal px-3 py-2">{{ order.get_status_display }}</span>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              {% for item in order.items.all %}
+                <div class="d-flex align-items-center gap-3">
+                  <img src="{{ item.product_image }}" alt="{{ item.product_name }}" style="width:56px;height:74px;object-fit:cover;">
+                  <div class="small">
+                    <div class="fw-medium">{{ item.product_name }}</div>
+                    <div class="text-secondary">Size {{ item.size }} · Qty {{ item.quantity }}</div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-5">
+        <p class="text-secondary mb-4">You have not placed any orders yet.</p>
+        <a href="{% url 'store:shop' %}" class="btn-sh-primary">Start Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

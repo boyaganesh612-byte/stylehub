@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}My Wishlist — STYLEHUB{% endblock %}
+
+{% block content %}
+<section class="sh-section">
+  <div class="container px-4 px-lg-5">
+    <div class="text-center mb-5">
+      <span class="sh-eyebrow mb-2">Saved Pieces</span>
+      <h1 class="display-5 mb-0">Wishlist</h1>
+    </div>
+    {% if products %}
+      <div class="row g-4">
+        {% for product in products %}
+          <div class="col-6 col-md-4 col-lg-3">
+            {% include 'components/product_card.html' with product=product %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-5">
+        <p class="text-secondary mb-4">Your wishlist is currently empty.</p>
+        <a href="{% url 'store:shop' %}" class="btn-sh-primary">Explore Collection</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

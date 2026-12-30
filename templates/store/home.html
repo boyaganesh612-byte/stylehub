@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block title %}STYLEHUB — Define Your Style. Own Your Look.{% endblock %}
+{% block page_id %}home{% endblock %}
+
+{% block content %}
+<!-- Full-Screen Editorial Hero -->
+<section class="sh-hero">
+  <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="STYLEHUB Autumn Winter Campaign" class="sh-hero-img">
+  <div class="sh-hero-overlay"></div>
+  <div class="container px-4 px-lg-5">
+    <div class="sh-hero-content" data-aos="fade-up">
+      <span class="sh-eyebrow text-white mb-3">Autumn / Winter 2026 Editorial</span>
+      <h1 class="sh-hero-title">Define Your Style.<br>Own Your Look.</h1>
+      <p class="mb-4" style="color:rgba(255,255,255,0.86);max-width:480px;font-size:1.02rem;">
+        Architectural tailoring, fluid mulberry silk, and minimalist essentials curated for the contemporary global wardrobe.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="{% url 'store:shop' %}?sort=newest" class="btn-sh-light">Shop New Arrivals</a>
+        <a href="{% url 'store:shop' %}?collection=women" class="btn-sh-outline text-white border-white">Explore Women</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals -->
+<section class="sh-section sh-section-warm">
+  <div class="container px-4 px-lg-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+      <div>
+        <span class="sh-eyebrow mb-2">Latest Release</span>
+        <h2 class="display-5 mb-0">New Arrivals</h2>
+      </div>
+      <a href="{% url 'store:shop' %}?sort=newest" class="sh-nav-link">View All Pieces <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for product in new_arrivals %}
+        <div class="col-6 col-lg-3">
+          {% include 'components/product_card.html' with product=product %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="sh-section sh-section-white">
+  <div class="container px-4 px-lg-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="sh-eyebrow mb-2">Curated Wardrobe</span>
+      <h2 class="display-5 mb-0">Shop by Category</h2>
+    </div>
+    <div class="row g-4">
+      {% for cat in featured_categories %}
+        <div class="col-6 col-lg-3" data-aos="fade-up">
+          <a href="{{ cat.get_absolute_url }}" class="sh-category-card">
+            <img src="{{ cat.image_url }}" alt="{{ cat.name }}" loading="lazy">
+            <div class="sh-category-overlay">
+              <span class="sh-eyebrow text-white mb-1" style="opacity:0.8;">Explore</span>
+              <h3 class="h3 mb-0 text-white">{{ cat.name }}</h3>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Campaign Banner Split: Women / Men / Kids -->
+<section class="sh-section sh-section-beige py-0">
+  <div class="row g-0">
+    <div class="col-lg-6">
+      <div class="sh-campaign">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85" alt="Women's Collection" loading="lazy">
+        <div class="sh-hero-overlay"></div>
+        <div class="sh-campaign-content" data-aos="fade-right">
+          <span class="sh-eyebrow text-white mb-2">Collection 01</span>
+          <h2 class="display-5 mb-3">Women's Atelier</h2>
+          <p class="small mb-4" style="color:rgba(255,255,255,0.85);">Sculptural silhouettes crafted in Belgian linen, virgin wool, and pure silk satin.</p>
+          <a href="{% url 'store:shop' %}?collection=women" class="btn-sh-light">Shop Women</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="sh-campaign">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=85" alt="Men's Collection" loading="lazy">
+        <div class="sh-hero-overlay"></div>
+        <div class="sh-campaign-content" data-aos="fade-left">
+          <span class="sh-eyebrow text-white mb-2">Collection 02</span>
+          <h2 class="display-5 mb-3">Men's Tailoring</h2>
+          <p class="small mb-4" style="color:rgba(255,255,255,0.85);">Precision-cut overcoats, relaxed pleated trousers, and fine merino essentials.</p>
+          <a href="{% url 'store:shop' %}?collection=men" class="btn-sh-light">Shop Men</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trending Products -->
+<section class="sh-section sh-section-white">
+  <div class="container px-4 px-lg-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+      <div>
+        <span class="sh-eyebrow mb-2">Most Coveted</span>
+        <h2 class="display-5 mb-0">Trending Now</h2>
+      </div>
+      <a href="{% url 'store:shop' %}?sort=trending" class="sh-nav-link">Explore All Trending <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for product in trending_products|slice:":4" %}
+        <div class="col-6 col-lg-3">
+          {% include 'components/product_card.html' with product=product %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Kids & Newsletter Editorial -->
+<section class="sh-section sh-section-warm">
+  <div class="container px-4 px-lg-5">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=1000&q=85" alt="Kids Editorial" class="w-100" style="aspect-ratio:4/5;object-fit:cover;">
+      </div>
+      <div class="col-lg-6 px-lg-5" data-aos="fade-left">
+        <span class="sh-eyebrow mb-3">Collection 03 · Junior</span>
+        <h2 class="display-5 mb-4">Timeless Comfort for the Next Generation</h2>
+        <p class="text-secondary mb-4">
+          Thoughtfully tailored organic cotton knitwear and heritage corduroy designed to move with effortless freedom and quiet elegance.
+        </p>
+        <a href="{% url 'store:shop' %}?collection=kids" class="btn-sh-primary">Shop Kids' Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="sh-section sh-section-beige text-center">
+  <div class="container px-4" style="max-width:600px;" data-aos="fade-up">
+    <span class="sh-eyebrow mb-2">Private Access</span>
+    <h2 class="display-6 mb-3">Join the STYLEHUB Dispatch</h2>
+    <p class="text-secondary small mb-4">Be the first to discover limited-edition drops, editorial lookbooks, and private seasonal invitations.</p>
+    <form class="js-newsletter-form d-flex flex-column flex-sm-row gap-2 justify-content-center">
+      {% csrf_token %}
+      <input type="email" name="email" required placeholder="Enter your email address" class="sh-input flex-grow-1">
+      <button type="submit" class="btn-sh-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

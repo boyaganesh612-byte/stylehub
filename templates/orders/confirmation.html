@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed — STYLEHUB{% endblock %}
+
+{% block content %}
+<section class="sh-section">
+  <div class="container px-4 text-center" style="max-width:680px;">
+    <div class="bg-white border p-5" style="border-color:var(--sh-border)!important;">
+      <i class="bi bi-check-circle fs-1 mb-3 d-block"></i>
+      <span class="sh-eyebrow mb-2">Thank You</span>
+      <h1 class="display-6 mb-3">Your Order Is Confirmed</h1>
+      <p class="text-secondary mb-4">
+        We have received your order <strong>{{ order.order_number }}</strong> and sent confirmation details to <strong>{{ order.email }}</strong>.
+      </p>
+      <div class="border-top border-bottom py-3 mb-4 text-start small" style="border-color:var(--sh-border)!important;">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-secondary">Order Number</span>
+          <strong>{{ order.order_number }}</strong>
+        </div>
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-secondary">Shipping To</span>
+          <span>{{ order.full_name }}, {{ order.city }}</span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span class="text-secondary">Total Amount</span>
+          <strong>₹{{ order.total|floatformat:0 }}</strong>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'store:shop' %}" class="btn-sh-primary">Continue Shopping</a>
+        <a href="{% url 'accounts:orders' %}" class="btn-sh-outline">View Orders</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

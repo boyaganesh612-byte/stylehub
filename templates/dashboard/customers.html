@@ -1,0 +1,30 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Customers — STYLEHUB Admin{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <span class="sh-eyebrow mb-1">Client Directory</span>
+  <h1 class="h2 mb-0">Customers</h1>
+</div>
+
+<div class="sh-stat-card">
+  <div class="table-responsive">
+    <table class="table align-middle small mb-0">
+      <thead><tr><th>Name</th><th>Email</th><th>Username</th><th>Orders</th><th>Joined</th></tr></thead>
+      <tbody>
+        {% for c in customers %}
+          <tr>
+            <td class="fw-medium">{{ c.first_name }} {{ c.last_name }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.username }}</td>
+            <td>{{ c.order_count }}</td>
+            <td>{{ c.date_joined|date:"d M Y" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-secondary">No customers registered yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

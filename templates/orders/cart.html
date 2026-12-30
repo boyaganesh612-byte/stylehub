@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Bag — STYLEHUB{% endblock %}
+{% block page_id %}cart{% endblock %}
+
+{% block content %}
+<section class="sh-section">
+  <div class="container px-4 px-lg-5">
+    <div class="text-center mb-5">
+      <span class="sh-eyebrow mb-2">Your Selection</span>
+      <h1 class="display-5 mb-0">Shopping Bag</h1>
+    </div>
+
+    {% if items %}
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <div class="bg-white border p-4" style="border-color:var(--sh-border)!important;">
+            {% for item in items %}
+              <div class="d-flex gap-4 py-3 {% if not forloop.last %}border-bottom{% endif %}" style="border-color:var(--sh-border)!important;">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width:96px;height:128px;object-fit:cover;background:#E9E2D5;">
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <a href="/product/{{ item.slug }}/" class="fw-medium text-dark">{{ item.name }}</a>
+                      <div class="small text-secondary mt-1">Size: {{ item.size }}</div>
+                    </div>
+                    <button type="button" class="btn-close" onclick="removeCartItem('{{ item.key }}')" aria-label="Remove"></button>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center mt-4">
+                    <div class="d-inline-flex align-items-center border" style="border-color:var(--sh-border)!important;">
+                      <button type="button" class="btn btn-sm px-3 border-0" onclick="updateCartItem('{{ item.key }}', {{ item.quantity|add:'-1' }})">−</button>
+                      <span class="px-2 small">{{ item.quantity }}</span>
+                      <button type="button" class="btn btn-sm px-3 border-0" onclick="updateCartItem('{{ item.key }}', {{ item.quantity|add:'1' }})">+</button>
+                    </div>
+                    <span class="fw-medium">₹{{ item.line_total|floatformat:0 }}</span>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="bg-white border p-4" style="border-color:var(--sh-border)!important;">
+            <h3 class="h4 mb-4">Order Summary</h3>
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-secondary">Subtotal</span>
+              <span>₹{{ subtotal|floatformat:0 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3 small">
+              <span class="text-secondary">Shipping</span>
+              <span>{% if shipping == 0 %}Complimentary{% else %}₹{{ shipping|floatformat:0 }}{% endif %}</span>
+            </div>
+            <div class="d-flex justify-content-between pt-3 mb-4 border-top fw-medium" style="border-color:var(--sh-border)!important;">
+              <span>Total</span>
+              <span>₹{{ total|floatformat:0 }}</span>
+            </div>
+            <a href="{% url 'orders:checkout' %}" class="btn-sh-primary w-100 mb-2">Proceed to Checkout</a>
+            <a href="{% url 'store:shop' %}" class="btn-sh-outline w-100">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="text-center py-5">
+        <p class="text-secondary mb-4">Your shopping bag is currently empty.</p>
+        <a href="{% url 'store:shop' %}" class="btn-sh-primary">Explore Collection</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

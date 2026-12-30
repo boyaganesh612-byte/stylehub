@@ -1,0 +1,65 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Products & Inventory — STYLEHUB Admin{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <span class="sh-eyebrow mb-1">Catalog Management</span>
+  <h1 class="h2 mb-0">Products & Inventory</h1>
+</div>
+
+<div class="sh-stat-card mb-4">
+  <h3 class="h5 mb-3">Add New Product</h3>
+  <form method="post" class="row g-3">
+    {% csrf_token %}
+    <div class="col-md-4"><input type="text" name="name" required placeholder="Product name" class="sh-input"></div>
+    <div class="col-md-2"><input type="number" name="price" required placeholder="Price (₹)" class="sh-input"></div>
+    <div class="col-md-2"><input type="number" name="stock" value="15" placeholder="Stock" class="sh-input"></div>
+    <div class="col-md-2">
+      <select name="collection" class="sh-input">
+        <option value="women">Women</option>
+        <option value="men">Men</option>
+        <option value="kids">Kids</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select name="category" class="sh-input">
+        {% for cat in categories %}<option value="{{ cat.id }}">{{ cat.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-9"><input type="url" name="image_url" placeholder="Image URL (optional)" class="sh-input"></div>
+    <div class="col-md-3"><button type="submit" class="btn-sh-primary w-100 h-100">Add to Catalog</button></div>
+  </form>
+</div>
+
+<div class="sh-stat-card">
+  <div class="table-responsive">
+    <table class="table align-middle small mb-0">
+      <thead><tr><th>Product</th><th>SKU</th><th>Collection</th><th>Price</th><th>Stock</th><th>Update</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img src="{{ p.image_url }}" alt="{{ p.name }}" style="width:42px;height:54px;object-fit:cover;">
+                <span class="fw-medium">{{ p.name }}</span>
+              </div>
+            </td>
+            <td>{{ p.sku }}</td>
+            <td>{{ p.get_collection_display }}</td>
+            <td>₹{{ p.price|floatformat:0 }}</td>
+            <td>{{ p.stock }}</td>
+            <td>
+              <form method="post" action="{% url 'dashboard:update_stock' p.id %}" class="d-flex gap-2" style="max-width:160px;">
+                {% csrf_token %}
+                <input type="number" name="stock" value="{{ p.stock }}" min="0" class="sh-input py-1 px-2">
+                <button type="submit" class="btn-sh-outline py-1 px-2">Save</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Sign In — STYLEHUB{% endblock %}
+
+{% block content %}
+<section class="sh-section">
+  <div class="container px-4" style="max-width:460px;">
+    <div class="bg-white border p-4 p-lg-5" style="border-color:var(--sh-border)!important;">
+      <div class="text-center mb-4">
+        <span class="sh-eyebrow mb-2">Client Portal</span>
+        <h1 class="h2 mb-1">Sign In</h1>
+        <p class="small text-secondary mb-0">Access your orders, wishlist, and saved preferences.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="sh-eyebrow mb-1">Email or Username</label>
+          <input type="text" name="username" required class="sh-input" placeholder="elena@stylehub.com">
+        </div>
+        <div class="mb-4">
+          <label class="sh-eyebrow mb-1">Password</label>
+          <input type="password" name="password" required class="sh-input" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-sh-primary w-100 mb-3">Sign In</button>
+      </form>
+      <p class="small text-center text-secondary mb-0">
+        New to STYLEHUB? <a href="{% url 'accounts:signup' %}" class="text-dark text-decoration-underline">Create an account</a>
+      </p>
+      <div class="mt-4 pt-3 border-top text-center small text-secondary" style="border-color:var(--sh-border)!important;">
+        Demo account: <code>elena@stylehub.com</code> / <code>stylehub123</code>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

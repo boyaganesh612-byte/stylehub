@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Shop Collection — STYLEHUB{% endblock %}
+{% block page_id %}shop{% endblock %}
+
+{% block content %}
+<section class="py-5 sh-section-white border-bottom" style="border-color:var(--sh-border)!important;">
+  <div class="container px-4 px-lg-5 text-center">
+    <span class="sh-eyebrow mb-2">STYLEHUB Archive</span>
+    <h1 class="display-5 mb-2">
+      {% if active_collection %}{{ active_collection|title }} Collection{% elif search_q %}Search: "{{ search_q }}"{% else %}All Collections{% endif %}
+    </h1>
+    <p class="text-secondary small mb-0">{{ total_count }} curated piece{% if total_count != 1 %}s{% endif %}</p>
+  </div>
+</section>
+
+<section class="sh-section py-5">
+  <div class="container px-4 px-lg-5">
+    <!-- Filter & Sort Bar -->
+    <form method="get" class="row g-3 align-items-end pb-4 mb-5 border-bottom" style="border-color:var(--sh-border)!important;">
+      <div class="col-6 col-md-2">
+        <label class="sh-eyebrow mb-1">Collection</label>
+        <select name="collection" class="sh-input py-2" onchange="this.form.submit()">
+          <option value="">All</option>
+          <option value="women" {% if active_collection == 'women' %}selected{% endif %}>Women</option>
+          <option value="men" {% if active_collection == 'men' %}selected{% endif %}>Men</option>
+          <option value="kids" {% if active_collection == 'kids' %}selected{% endif %}>Kids</option>
+          <option value="accessories" {% if active_collection == 'accessories' %}selected{% endif %}>Accessories</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="sh-eyebrow mb-1">Category</label>
+        <select name="category" class="sh-input py-2" onchange="this.form.submit()">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if active_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="sh-eyebrow mb-1">Size</label>
+        <select name="size" class="sh-input py-2" onchange="this.form.submit()">
+          <option value="">Any Size</option>
+          {% for s in available_sizes_list %}
+            <option value="{{ s }}" {% if active_size == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="sh-eyebrow mb-1">Max Price (₹)</label>
+        <input type="number" name="max_price" value="{{ max_price }}" placeholder="Any" class="sh-input py-2">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="sh-eyebrow mb-1">Sort By</label>
+        <select name="sort" class="sh-input py-2" onchange="this.form.submit()">
+          <option value="featured" {% if active_sort == 'featured' %}selected{% endif %}>Featured</option>
+          <option value="newest" {% if active_sort == 'newest' %}selected{% endif %}>Newest</option>
+          <option value="trending" {% if active_sort == 'trending' %}selected{% endif %}>Trending</option>
+          <option value="price_asc" {% if active_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if active_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2 d-flex gap-2">
+        <button type="submit" class="btn-sh-primary py-2 px-3 flex-grow-1">Apply</button>
+        <a href="{% url 'store:shop' %}" class="btn-sh-outline py-2 px-3" title="Reset filters"><i class="bi bi-x-lg"></i></a>
+      </div>
+      {% if search_q %}<input type="hidden" name="q" value="{{ search_q }}">{% endif %}
+    </form>
+
+    <!-- Product Grid -->
+    {% if products %}
+      <div class="row g-4">
+        {% for product in products %}
+          <div class="col-6 col-md-4 col-lg-3">
+            {% include 'components/product_card.html' with product=product %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-5">
+        <p class="sh-eyebrow mb-2">No Results</p>
+        <h3 class="font-serif mb-3">No pieces match your current filters</h3>
+        <a href="{% url 'store:shop' %}" class="btn-sh-outline">Clear All Filters</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
