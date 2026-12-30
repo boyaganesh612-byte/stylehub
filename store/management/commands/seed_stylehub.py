@@ -391,3 +391,11 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f'Seeded {Category.objects.count()} categories, {Product.objects.count()} products, {Order.objects.count()} orders.'
         ))
+{
+    'name': 'Streetwear',
+    'slug': 'streetwear',  # lowercase, no spaces
+    'description': 'Relaxed everyday streetwear silhouettes.',
+    'image_url': 'https://your-image-url-here.jpg',
+    'featured': True,
+    'order': 6,
+},
